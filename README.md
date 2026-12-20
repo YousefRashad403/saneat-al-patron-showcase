@@ -16,11 +16,22 @@ The home page opens on a full-bleed slider that is editable from the dashboard, 
 
 ![Course collection](screenshots/courses.jpg)
 
-The course list is filtered by category, with each card showing its thumbnail, title, price in EGP and USD, and whether it is a members-only course.
+The course list is filtered by category, with each card showing its thumbnail, title and price. Each course stores two prices, one in Egyptian pounds and one in US dollars, and the page shows the one that matches the visitor.
 
 ![Course details](screenshots/course-details.jpg)
 
 Each course has its own page: description, requirements, price, and an enrol button. The content of both fields is written in the dashboard, in English and Arabic.
+
+### Price and payment by location
+
+The screenshot above was taken as an Egyptian visitor: 4,850 EGP, paid with PayMob. The same page for a visitor outside Egypt shows the US dollar price and PayPal instead.
+
+On the first visit the site resolves the visitor's country from their IP address (checkip.dyndns.com, then ipinfo.io), keeps it in the session, and compares it to `EG`:
+
+- **Egypt:** the EGP price, PayMob enabled, PayPal greyed out
+- **Everywhere else:** the USD price, PayPal enabled, PayMob greyed out
+
+Both prices are entered per course in the dashboard. The country can be changed by hand on the customer's profile page.
 
 ## Custom pattern orders
 
@@ -40,7 +51,7 @@ Articles support a featured image, up to four additional photos, an embedded You
 
 ![Video library](screenshots/videos.jpg)
 
-The video library marks members-only videos with a lock and a sign-in prompt, and opens the rest in a player page with related videos alongside.
+The video library groups videos by category and opens each one in a player page with related videos alongside. A video can be marked members-only, which shows a lock and a sign-in prompt to signed-out visitors instead of the thumbnail.
 
 ## Account
 
@@ -75,10 +86,13 @@ The dashboard is Arabic and right-to-left, with a separate screen for each conte
 - **HTML, CSS, JavaScript**: jQuery, Slick for the slider, Bootstrap's grid, Animate.css for the hero
 - **Fonts and icons**: Google Fonts, Font Awesome, Linearicons
 - **Auth**: `password_hash()` / `password_verify()`, with a session flag separating customers from the admin dashboard
+- **Location pricing**: visitor country resolved from the IP address on the first visit and kept in the session, which decides the currency and the payment button
 
 ## Notes
 
-- The database in the screenshots is a local copy. Customer accounts, orders and reviews are invented for the screenshots; the courses, articles, videos and slider images are the studio's own content.
+- The database in the screenshots is a local copy. Customer accounts, orders and reviews are invented.
+- The slider images, the categories, the studio's photos and the page layouts are the studio's own. The course text, the blog article and the video descriptions are samples written for this showcase: they are written in the studio's voice and cover pattern making, but they are not the studio's own words. The videos they link to are real, public YouTube videos by other people, credited by title in the dashboard.
 - A few placeholder values inside the real content were tidied for the screenshots, such as a course requirement field that held a string of digits.
+- The IP lookup token is read from the environment (`IPINFO_TOKEN`) rather than being written into the code.
 - The contact page deliberately shows no street address, phone number or email address that belongs to the studio.
 - Customer uploads (profile photos and the PDFs of custom pattern orders) are not part of the published code.
