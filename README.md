@@ -18,13 +18,19 @@ The home page opens on a full-bleed slider that is editable from the dashboard, 
 
 The course list is filtered by category, with each card showing its thumbnail, title and price. Each course stores two prices, one in Egyptian pounds and one in US dollars, and the page shows the one that matches the visitor.
 
-![Course details](screenshots/course-details.jpg)
+![Course details, Egyptian visitor](screenshots/course-details.jpg)
+
+*The same course page for an Egyptian visitor: 4,850 EGP, PayMob enabled, PayPal greyed out.*
+
+![Course details, visitor outside Egypt](screenshots/course-details-usd.jpg)
+
+*For a visitor outside Egypt: $120, PayPal enabled, PayMob greyed out.*
 
 Each course has its own page: description, requirements, price, and an enrol button. The content of both fields is written in the dashboard, in English and Arabic.
 
 ### Price and payment by location
 
-The screenshot above was taken as an Egyptian visitor: 4,850 EGP, paid with PayMob. The same page for a visitor outside Egypt shows the US dollar price and PayPal instead.
+Both captures above are the same page and the same course; only the visitor's country differs.
 
 On the first visit the site resolves the visitor's country from their IP address (checkip.dyndns.com, then ipinfo.io), keeps it in the session, and compares it to `EG`:
 
