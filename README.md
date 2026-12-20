@@ -77,7 +77,7 @@ The contact page pairs a form that writes into an inquiries table with a plain m
 
 ![Custom orders dashboard](screenshots/dashboard-orders.jpg)
 
-The dashboard is Arabic and right-to-left, with a separate screen for each content type: users, courses, blog posts, videos, sliders (English and Arabic), reviews, inquiries, custom pattern orders, and published patterns. Every public page is fed from these screens, so nothing on the storefront is hard-coded.
+The dashboard is Arabic and right-to-left, with a separate screen for each content type: users, courses, blog posts, videos, sliders (English and Arabic), reviews, inquiries, custom pattern orders, and published patterns. Most of the storefront is fed from these screens: courses, blog posts, videos, sliders, reviews and the custom order settings, including the measurement guide video. A few display strings are still written into the templates, such as the instructor name on a course card.
 
 ## How it is built
 
